@@ -14,6 +14,11 @@ Use this note when turning an arXiv paper with useful official figures into a bl
    - after Gatsby build, `public/images/blog/...` files and the generated post HTML contain the expected markers.
 6. After deploy, verify the public article returns HTTP 200 and every referenced local image returns HTTP 200 with the expected content type.
 
+## Companion source and table checks
+
+- Give each download and derived text file a distinct, case-insensitively unique name. On a typical macOS volume a `license.html` extract saved to `license.txt` can silently overwrite a repository `LICENSE.txt`. Keep `gh-LICENSE.txt`, `paper-license.html` and `cc-deed.txt` separate. Verify each license text against its source before making claims about code, weights or figure reuse.
+- When a LaTeXML table caption has no HTML `tr` children, inspect each `.ltx_flex_cell` panel for `.ltx_tr` and read its direct `:scope > .ltx_th, :scope > .ltx_td` children in order. A multi-panel table may use spans for every row and cell. Keep panel headings separate, and compare labeled rows and denominators against the pinned PDF. A zero-row parse is not an empty result. For companion graphs, match dataset, encoder, view count and metric against these rows; preserve nulls as missing, not zero.
+
 ## Model-card demos with third-party images
 
 - If the project or model card has better examples than the paper figures, match the bytes to the official pinned repository and check the underlying photo separately. For COCO, match the notebook's image ID to the corresponding split's `images` record, resolve `license` against `licenses`, and recover the source photo ID from `flickr_url`. Verify the photographer, photo title and license on the canonical page (Flickr `photo.gne?id=...` redirect or oEmbed), credit both the photo and overlays, link the license, and preserve its terms. A code license or arXiv distribution license does not by itself grant image reuse rights.
