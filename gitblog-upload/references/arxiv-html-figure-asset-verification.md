@@ -14,6 +14,11 @@ Use this note when turning an arXiv paper with useful official figures into a bl
    - after Gatsby build, `public/images/blog/...` files and the generated post HTML contain the expected markers.
 6. After deploy, verify the public article returns HTTP 200 and every referenced local image returns HTTP 200 with the expected content type.
 
+## Model-card demos with third-party images
+
+- If the project or model card has better examples than the paper figures, match the bytes to the official pinned repository and check the underlying photo separately. For COCO, match the notebook's image ID to the corresponding split's `images` record, resolve `license` against `licenses`, and recover the source photo ID from `flickr_url`. Verify the photographer, photo title and license on the canonical page (Flickr `photo.gne?id=...` redirect or oEmbed), credit both the photo and overlays, link the license, and preserve its terms. A code license or arXiv distribution license does not by itself grant image reuse rights.
+- For demonstrations of segmentation or region tokenization, trace the executed notebook's reference tensor. A point derived from a predicted mask and decoded back to that same mask measures round-trip consistency, not accuracy against independent ground truth. Check prompt construction, any decode/re-encode step, and whether a token budget excludes delimiters before describing the demo. Keep a stage-specific metric perturbation separate from the final checkpoint's score.
+
 ## Legibility and matte gate
 
 Run the helper before choosing or converting arXiv HTML figures:
