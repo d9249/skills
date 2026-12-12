@@ -497,6 +497,8 @@ Then write a tips entry that is more like an adoption note than a full blog post
 
 24. **Check Korean emphasis next to punctuation in the built HTML.** Gatsby can preserve literal asterisks in `**실험(Experiment)**에는` because a closing parenthesis immediately before the delimiter and a Korean particle immediately after it do not form a closing emphasis boundary. Prefer `**실험**(Experiment)에는` or rephrase, then rebuild and check `.tip-markdown-body` text for residual `**` and the intended `<strong>` nodes. Check prose, not the whole HTML, which includes unrelated script tokens.
 
+25. **Treating a community GGUF like a single model download.** For an explicitly requested model *tip*, separate the publisher from the upstream model, pin the HF revision, and sum the exact `size` fields from its recursive tree for each matched set of shards and optional modules, not `usedStorage`. Validate quoted `--include` filters using `hf download --revision … --dry-run`; if inspecting headers, require HTTP 206 with the expected Content-Range and bound the read. Verify both the directory and filename for each variant, and keep split pairs together. Do not equate storage bytes, discrete VRAM plus CPU RAM, and unified memory. Separate command/help checks from actual inference. When rechecking published logs, use total generated tokens divided by total decode seconds for each matched setup, report output length as well as elapsed generation time, and distinguish distribution similarity from accuracy. Never present a publisher’s measurements as local runs.
+
 ## Verification Checklist
 
 - [ ] Exact source URL inspected
