@@ -19,6 +19,8 @@ Use this note when turning an arXiv paper with useful official figures into a bl
 - If the project or model card has better examples than the paper figures, match the bytes to the official pinned repository and check the underlying photo separately. For COCO, match the notebook's image ID to the corresponding split's `images` record, resolve `license` against `licenses`, and recover the source photo ID from `flickr_url`. Verify the photographer, photo title and license on the canonical page (Flickr `photo.gne?id=...` redirect or oEmbed), credit both the photo and overlays, link the license, and preserve its terms. A code license or arXiv distribution license does not by itself grant image reuse rights.
 - For demonstrations of segmentation or region tokenization, trace the executed notebook's reference tensor. A point derived from a predicted mask and decoded back to that same mask measures round-trip consistency, not accuracy against independent ground truth. Check prompt construction, any decode/re-encode step, and whether a token budget excludes delimiters before describing the demo. Keep a stage-specific metric perturbation separate from the final checkpoint's score.
 
+- For grounded captioning comparisons, inspect the literal generation prompts for all checkpoints, not just the shared scorer. LaTeXML can store the instruction outside `<p>` in `.ltx_listingline` (or a downloadable data URL); compare the PDF. A brief versus detailed instruction can change how many objects are mentioned, so label model-specific prompts rather than attributing recall differences to architecture alone.
+
 ## Legibility and matte gate
 
 Run the helper before choosing or converting arXiv HTML figures:
