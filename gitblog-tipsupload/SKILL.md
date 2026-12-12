@@ -495,6 +495,8 @@ Then write a tips entry that is more like an adoption note than a full blog post
 
 23. **Treating executable Agent Skills as instruction-only assets.** Inspect bundled scripts, requirements, plugin/marketplace names and the installer before documenting setup. Separate plugin registration from Python/system dependencies: an installer may only print missing-dependency reminders. Check default target discovery, explicit target flags, protection of local edits and force/backup behavior. Do not install the reviewed skill into the user's clients merely to write a tip. Keep package/tag versions separate from post-release `main` features and internal skill workflow versions; label experimental language support and synthetic benchmark scope precisely. Local OCR/PDF helpers do not by themselves establish privacy of images shown to a hosted coding agent. For a code-centric tip, a small input-image workflow plus the actual correction/report artifacts is usually more useful than reproducing all benchmark rows.
 
+24. **Check Korean emphasis next to punctuation in the built HTML.** Gatsby can preserve literal asterisks in `**실험(Experiment)**에는` because a closing parenthesis immediately before the delimiter and a Korean particle immediately after it do not form a closing emphasis boundary. Prefer `**실험**(Experiment)에는` or rephrase, then rebuild and check `.tip-markdown-body` text for residual `**` and the intended `<strong>` nodes. Check prose, not the whole HTML, which includes unrelated script tokens.
+
 ## Verification Checklist
 
 - [ ] Exact source URL inspected
