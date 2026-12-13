@@ -48,5 +48,11 @@ Use this checklist when a paper links to an official GitHub repo that is not jus
 - Verify the exact scope of `--dry-run`, `--yes` and default adoption in operational research tools. A dry-run can suppress only the final apply stage while still consuming training/API budget; noninteractive confirmation flags need not disable verification. Inspect both parser help and final control flow before recommending a no-cost preview.
 - Verify complete release coverage before promising reproduction: seed packs and fixture receipts are not all benchmark trajectories. Read project metadata and full tree for license statements rather than equating a public repository with a permissive code license.
 
+## Formal-proof repositories
+
+- Compare a versioned source theorem with the actual formal declaration, quantifiers, definitions and thresholds. A proposition definition or unfolding equivalence is not a proof; identify partial results separately. Compilation and absence of proof holes are not checks of translation fidelity.
+- Trace an actual use site through the paper package's lockfile to the pinned shared library, not just its moving main. A later proof body does not change an older package. Separate package-wide axiom unions from the dependencies of a single theorem; inspect the checker’s allowlist and transitive reports. Never report a schema validation or small-case enumeration as a kernel build.
+- For public catalogs, compare the combined list with the ordered shards and aggregates under a consistent manifest. Use stable IDs and repository paths, not optional metadata. Report the snapshot and denominator; an assumption flag rate or a curated public count is not proof accuracy or an attempt success rate.
+
 ## Category cue
 If the artifact is primarily about specialist-agent orchestration, lineage sharing, supervisor loops, evaluator-owned feedback, or a research harness, prefer `agent-systems` even when the experiments optimize training recipes. Use `model-training` only when the article's center of gravity is the learning dynamics or training method itself.
