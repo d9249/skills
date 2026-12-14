@@ -36,6 +36,13 @@ Use for classification, routing, scoring and other typed-decision model releases
 4. Attribute overlap findings and excluded tests to the board operator, retaining their scope; do not independently pronounce training leakage from an exclusion note.
 5. Read credible contrary community results and their adapters. Preserve task selection, class balance, threshold, input context and hardware where material. Neither discard a specialized negative result nor generalize it into a universal model verdict.
 
+### Session-completion judges
+
+- Trace the exact task prompt, label order and logged evidence. State how omitted spans are judged, which inputs are captured, and whether a result reflects a transcript or an external state check. Keep hosted byte limits and truncation policies distinct from local token ceilings and tested session lengths.
+- For a three-way outcome with a binary pass gate, test the published example against both argmax and the inclusive threshold. Read each sibling’s actual score branch: identical output field names can conceal different confidence formulas. Recomputing a published probability example is not inference.
+- Reconstruct the confusion matrix from exact group totals and error counts. Verify the published metric using unrounded fractions; distinguish false positives per actual negative from false positives per accepted item, and note the latter depends on prevalence. Keep hard-subset counts, task-level resampling intervals, and paired differences separate. Compare launch prose to plotted baselines before stating a training delta.
+- Separate self-hosted inference, custom-score export tied to a pre-existing trace, and hosted evaluation. Specify which data a zero-retention claim covers rather than assuming it covers the telemetry store. Use synthetic examples, never private sessions, for public posts.
+
 ## 5. Verify release and adoption scope
 
 - Distinguish an additional-SFT cookbook from the complete original training recipe and data release. Check its pinned checkpoint, data subset and serving stack before promising reproducibility.
