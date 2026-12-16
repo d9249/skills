@@ -13,3 +13,10 @@ Use for OCR and schema-directed field extraction announcements, especially when 
 9. Read demo source statically before classifying it: local Transformers/Spaces-GPU inference, external model APIs, whole-text OCR versus user-schema extraction. A server-side Hub login does not imply visitor authentication. A separate product login portal is not anonymous demo/API access; do not upload sensitive documents or test paid inference without authorization.
 
 For a short post, prioritize the output contract, evaluation/cost denominator, artifact identity and one material operational limitation rather than reproducing every marketing claim.
+
+## Replaying published OCR predictions
+
+- Pin the scorer, score table, labels and archived predictions. Check sizes and Git blob or LFS SHA-256 identities, filter by benchmark/run/subset, and enforce unique and identical sample ID sets with available predictions. Compare all rescored cells at published precision. Call this rescoring, not model inference or timing replication.
+- Mirror the evaluator’s normalization order, not just its character set. Korean CC-OCR removes ignore markers and whitespace, then lowercases individual character tokens; lowercasing the entire string before splitting can change Unicode counts. Cross-check totals against the upstream scorer before interpreting matches, misses and unmatched output. A substitution can contribute to both error counts.
+- Distinguish per-image multiset matching pooled across images, an equal mean over image scores, and a mean over subsets. For best-substring metrics, check within-target edits separately from reordered targets and duplicates. Use short synthetic counterexamples rather than exposing document contents, and label any full-sequence exact check as an additional diagnostic.
+- Count actual language-specific samples in latency manifests separately from accuracy cohorts, and separate whole images from supplied crops. Vocabulary coverage after removing decoder symbols is not an observed character-error rate.
