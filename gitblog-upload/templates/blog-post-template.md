@@ -31,4 +31,6 @@ draft: false
 
 <your synthesis, differentiation, limitations, and implications for teams or products>
 
-<Sources: optional compact source line if needed>
+## Sources
+
+<Insert ledger-rendered entries for the inline citations here, one linked Korean label per paragraph. Replace this instruction before verification.>

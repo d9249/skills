@@ -16,6 +16,9 @@ Use this note when turning an arXiv paper with useful official figures into a bl
 
 ## Companion source and table checks
 
+- Enumerate `figure.ltx_table, figure[id*=".T"], table` in the pinned HTML and group nested tables with their enclosing caption. Inspect both main and appendix panels by task and cohort. A repeated baseline is not a second experiment; a table for dedicated models may omit generalist competitors.
+- When validating a released score file or replay, read the original paper cells too. Map columns by headers and units; split a combined `score / score` cell only in the order stated by the caption. Key values by `(benchmark, subset, model, configuration, metric)`. Check repeated keys agree at the displayed precision before merging, then assert equality of the expected and observed key sets and compare every value. Do not count overlapping cells twice or treat the file's own paper-cell metadata as independent confirmation. If a cohort is missing, narrow the claim to the checked rows.
+
 - Give each download and derived text file a distinct, case-insensitively unique name. On a typical macOS volume a `license.html` extract saved to `license.txt` can silently overwrite a repository `LICENSE.txt`. Keep `gh-LICENSE.txt`, `paper-license.html` and `cc-deed.txt` separate. Verify each license text against its source before making claims about code, weights or figure reuse.
 - When a LaTeXML table caption has no HTML `tr` children, inspect each `.ltx_flex_cell` panel for `.ltx_tr` and read its direct `:scope > .ltx_th, :scope > .ltx_td` children in order. A multi-panel table may use spans for every row and cell. Keep panel headings separate, and compare labeled rows and denominators against the pinned PDF. A zero-row parse is not an empty result. For companion graphs, match dataset, encoder, view count and metric against these rows; preserve nulls as missing, not zero.
 
