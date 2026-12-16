@@ -273,8 +273,6 @@ This combination is especially important for semantic-layer / GenBI / agent-data
 
 If the repo README or changelog announces a consolidation, rebrand, or migration of older repos/legacy branches, capture that explicitly as a project-direction signal. These repo-shape changes often explain whether the artifact is best interpreted as a product app, a core engine platform, or a newly unified monorepo.
 
-Use these to distinguish the repo's stable core idea from very recent implementation changes, and to ground any claims about project direction, supported environments, or operational philosophy.
-
 If you expect docs like `ARCHITECTURE.md` or `CHANGELOG.md` but direct raw fetches 404, do not conclude the repo lacks deeper documentation. Enumerate `/contents` first and follow the actual tree; many repos move architecture notes under translated READMEs, nested package folders, or docs subdirectories that are not guessable from the root README alone.
 
 Use these to distinguish the repo's stable core idea from very recent implementation changes, and to ground any claims about project direction, supported environments, or operational philosophy.
@@ -448,7 +446,7 @@ Before finalizing, verify:
 - After writing the file, perform a concrete file-level check for malformed table rows before committing (for example, inspect the saved markdown or search for lines beginning with `||` in the target post) and fix them if present
 - Preserve authored paragraph rhythm when satisfying citation coverage. Never insert blank lines after every cited sentence or mechanically turn a normal paragraph into one-sentence blocks just to raise a verifier score; this produces visibly fragmented Gatsby posts. Keep ordinary Korean body paragraphs at a natural 2–4 sentence cadence, attach citations to the supported sentence/paragraph, and if coverage is genuinely low, add concise source-grounded evidence rather than splitting existing prose.
 - The current citation verifier splits sentences only when terminal punctuation is followed by whitespace. A citation written after the period (for example `문장이다.[2] 다음 문장`) can make two rendered sentences count as one verifier unit. Keep normal paragraph cadence while ensuring citation placement or soft line boundaries let the verifier recognize the supported sentence; re-run strict verification rather than adding arbitrary citations.
-- Rendering QA is mandatory after the Gatsby build, not optional HTML-string inspection: inspect the built article at desktop and mobile widths in a real rendering engine or browser screenshot. Check for consecutive one-sentence micro-paragraphs, numeric citations orphaned at the start of a rendered line, overflow/sideways scrolling, unreadable table cells, images that escape their frame, caption separation, and source/sidebar overflow. Fix the Markdown/CSS cause and rebuild before staging. In this Gatsby renderer, Markdown emphasis can remain literal around percentages or mixed-language labels ending in punctuation, including `**49.37%**`, `**...59.2%**는`, and `**...관점(view)**을`. Inspect the rendered article for literal `**`, replace only affected spans with `<strong>...</strong>`, then rebuild and recheck both viewport widths. Shorten a supported comparison sentence when its trailing citation group wraps onto a line by itself; preserve the claim and citations rather than changing shared site CSS for one post. If the Playwright MCP reports that Chrome for Testing is missing on macOS, first try `npx @playwright/mcp install-browser chrome-for-testing`. If it only prints a dependency warning without installing a browser, use the verified fallback `npx -y playwright@1.55.0 install chromium`, serve the built site locally, then capture desktop and mobile screenshots with `npx -y playwright@1.55.0 screenshot --viewport-size="<width>,<height>" --full-page <url> <output.png>`. Do not treat a static build as rendering verification.
+- Require `static-site-publication-qa` on the built and live article. Use the site's installed Playwright and a compatible browser when available. Inspect Korean paragraph rhythm, citation placement, tables, figures, captions and the source sidebar at both widths. Check for literal `**` around percentages and mixed-language labels followed by Korean particles; replace only affected spans with `<strong>…</strong>`. Fix wrapping in the source copy without dropping evidence or changing shared CSS, then rebuild before staging.
 - If generated Markdown tables contain systematic leading double pipes, normalize the saved file directly with a short Python rewrite before committing rather than repeatedly relying on fuzzy patching.
 - If file-reading/search tools appear to show stale or deduplicated content right after an edit, verify the saved markdown with a direct terminal/Python read of the file before committing. Do not rely on a cached read when doing final table-format validation.
 - Be careful with numbered file viewers that render lines like `44|...`: a valid Markdown table row `| col | ...` can appear visually as `44|| col | ...`. Do not mistake the viewer's line-number separator for a malformed leading double pipe. For final validation, inspect the raw file text with terminal/Python and specifically test whether the line itself starts with `||`.
@@ -475,9 +473,9 @@ When the user sends only a link:
 8. Draft the post
 9. If appropriate, generate and save the thumbnail or text-derived visual asset, then wire it into frontmatter/template conventions or the article body
 10. Save the article into the blog repo
-11. Generate commit message
-12. Commit and push
-13. Return the saved path, visual/thumbnail path if any, commit hash/message, and a short summary of the article angle
+11. Verify citations, build, test and inspect the final desktop and mobile render before staging.
+12. Follow Safe Git Procedure and `static-site-publication-qa` through deployment and live readback.
+13. Lead with the public article link, one useful finding and the verification boundary. Include commit and deployment links; report blockers instead of claiming publication if a gate is incomplete.
 
 ## Reference Template
 
