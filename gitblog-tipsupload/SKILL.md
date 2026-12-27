@@ -499,6 +499,10 @@ Then write a tips entry that is more like an adoption note than a full blog post
 
 25. **Treating a community GGUF like a single model download.** For an explicitly requested model *tip*, separate the publisher from the upstream model, pin the HF revision, and sum the exact `size` fields from its recursive tree for each matched set of shards and optional modules, not `usedStorage`. Validate quoted `--include` filters using `hf download --revision … --dry-run`; if inspecting headers, require HTTP 206 with the expected Content-Range and bound the read. Verify both the directory and filename for each variant, and keep split pairs together. Do not equate storage bytes, discrete VRAM plus CPU RAM, and unified memory. Separate command/help checks from actual inference. When rechecking published logs, use total generated tokens divided by total decode seconds for each matched setup, report output length as well as elapsed generation time, and distinguish distribution similarity from accuracy. Never present a publisher’s measurements as local runs.
 
+26. **Keep prompt templates directly copyable.** Put citation markers on the lead-in, outside the example. Distinguish the model API from first-party apps and verify defaults per model. Test SDK snippets offline with an isolated environment, dummy credentials and a custom transport that inspects method, path and body and stops before networking. Describe that as request serialization, never model execution. Keep verified trailing slashes in public links when a normalized package URL returns a challenge page; verify the same source IDs after rendering.
+
+27. **Check the actual Tips data shape.** Compare deployed `result.data.tip.html` in page-data with the local build and check the rendered code against the tested snippet. Use `get_text(strip=True)` on individual React tag spans: joining `stripped_strings` with spaces invents a space in `#<!-- -->Tag`.
+
 ## Verification Checklist
 
 - [ ] Exact source URL inspected
